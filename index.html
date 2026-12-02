@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tripmaxx — your trip is already filmed">
-<meta property="og:description" content="Your iPhone finds the trips in your photos and cuts them into a film with a map. Free, on device.">
+<meta property="og:description" content="Tripmaxx turns trips found in your iPhone photos into a map reel. Free, no account, on your iPhone.">
 <meta property="og:image" content="https://tripmaxx.chynybekov.com/assets/og.jpg">
 <meta property="og:url" content="https://tripmaxx.chynybekov.com/">
 <link rel="canonical" href="https://tripmaxx.chynybekov.com/">
@@ -64,10 +64,14 @@
   h1 { font-size: clamp(38px, 6vw, 58px); line-height: 1.04; margin: 0 0 18px; letter-spacing: -.02em; }
   .lead { font-size: 20px; color: var(--muted); margin: 0 0 30px; max-width: 30em; }
   .under { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  .cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .cta-row .btn { padding: 12px 16px; font-size: 14px; }
+  .hero .benefits { margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
   .phone { justify-self: center; width: 268px; aspect-ratio: 9/19.5; background: #000; border-radius: 42px; padding: 9px; box-shadow: 0 26px 60px rgba(42,33,30,.28); }
   .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 34px; display: block; }
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; gap: 34px; padding-block: 40px 52px; text-align: center; }
+    .cta-row { justify-content: center; }
     .lead { margin-left: auto; margin-right: auto; }
     .phone { width: 232px; }
   }
@@ -147,19 +151,12 @@
       <span class="kicker" data-i18n="kicker">iPhone · free</span>
       <h1 data-i18n="h1">Your trip is already filmed</h1>
       <p class="lead" data-i18n="lead">You just have to watch it. Tripmaxx reads the GPS in your photos, finds the trips you took and cuts them into a film with a map — no editing, no account.</p>
-      <a class="btn" href="https://apps.apple.com/app/tripmaxx/id6791935242" data-i18n="cta">Download on the App Store</a>
+      <div class="cta-row"><a class="btn" href="https://apps.apple.com/app/tripmaxx/id6791935242" data-i18n="cta">Download on the App Store</a>
+      <p class="benefits" data-i18n="benefits">Free · No account · Stays on your iPhone</p></div>
       <p class="under" data-i18n="under">iOS 18+ · everything runs on your device</p>
     </div>
     <div class="phone">
       <video src="assets/hero.mp4" poster="assets/hero.jpg" autoplay loop muted playsinline></video>
-    </div>
-  </div>
-
-  <div class="proof">
-    <div class="wrap">
-      <div><b>6 069</b> <span data-i18n="p1">photos in one camera roll</span></div>
-      <div><b>3</b> <span data-i18n="p2">trips found</span></div>
-      <div><b>~1</b> <span data-i18n="p3">minute to scan</span></div>
     </div>
   </div>
 
@@ -264,6 +261,8 @@
     <a href="privacy.ru.html">Конфиденциальность</a> ·
     <a href="licenses.html">Credits &amp; Licenses</a> ·
     <a href="year-in-travel-video-2026/">2026 Travel Recap</a> ·
+    <a href="showcase/">Showcase</a> ·
+    <a href="no-tracking-travel-recap/">Year recap without prior tracking</a> ·
     <a href="travelboast-alternative/">TravelBoast Alternative</a> ·
     <a href="https://www.instagram.com/tripmaxx.app/">@tripmaxx.app</a>
     <p style="margin:14px 0 0">© 2026 Tripmaxx</p>
@@ -273,6 +272,7 @@
 <script>
   const RU = {
     cta_short: 'App Store',
+    benefits: 'Бесплатно · Без аккаунта · Всё на iPhone',
     kicker: 'iPhone · бесплатно',
     h1: 'Твоя поездка уже снята',
     lead: 'Осталось её посмотреть. Tripmaxx читает GPS в фотографиях, находит поездки и собирает из них фильм с картой — без монтажа и аккаунта.',
@@ -319,6 +319,11 @@
     fin_s: 'Поездки уже лежат в твоей галерее. Чтобы их посмотреть, нужен один тап.',
   };
 
+  const META = {
+    en: ['Tripmaxx — your trip is already filmed', 'Tripmaxx turns trips found in your iPhone photos into a map reel. Free, no account, on your iPhone.'],
+    ru: ['Tripmaxx — поездка уже снята', 'Tripmaxx находит поездки по геоданным в фотографиях и собирает ролик с картой на iPhone. Бесплатно, без аккаунта.'],
+  };
+
   const EN = {};
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     EN[el.dataset.i18n] = el.textContent;
@@ -326,11 +331,16 @@
 
   function apply(lang) {
     const dict = lang === 'ru' ? RU : EN;
+    lang = lang === 'ru' ? 'ru' : 'en';
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const text = dict[el.dataset.i18n];
       if (text) el.textContent = text;
     });
     document.documentElement.lang = lang;
+    document.title = META[lang][0];
+    document.querySelector('meta[name="description"]').content = META[lang][1];
+    document.querySelector('meta[property="og:title"]').content = META[lang][0];
+    document.querySelector('meta[property="og:description"]').content = META[lang][1];
     document.querySelectorAll('.lang button').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
