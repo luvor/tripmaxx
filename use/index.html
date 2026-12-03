@@ -41,7 +41,7 @@
 <p class="links">
   <a href="../" data-i18n="l_home">How it works</a> ·
   <a href="../privacy.html">Privacy</a> ·
-  <a href="../privacy.ru.html">Конфиденциальность</a> ·
+  <span data-ru-only hidden>· <a href="../privacy.ru.html">Конфиденциальность</a> </span>·
   <a href="../licenses.html" data-i18n="l_credits">Credits</a>
 </p>
 </main>
@@ -60,6 +60,7 @@
       if (text) el.textContent = text;
     });
     document.documentElement.lang = 'ru';
+    document.querySelector('[data-ru-only]').hidden = false;
   }
 </script>
 <script src="../assets/campaign.js"></script>
