@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "packVersion": 3,
+  "recipes": [
+    {
+      "id": "trip-dump",
+      "version": 2,
+      "name": {
+        "en": "Trip photo dump",
+        "ru": "Кадры поездки"
+      },
+      "why": "A compact chronological trip overview using native timing.",
+      "source": "https://newsroom.tiktok.com/editing-tools/?lang=en",
+      "reviewedAt": "2026-11-21T00:00:00Z",
+      "expiresAt": "2027-02-19T00:00:00Z",
+      "evergreen": true,
+      "scope": "trip",
+      "minSlots": 8,
+      "maxSlots": 12,
+      "timing": "native-adaptive",
+      "config": {
+        "pace": "compact",
+        "flightSpeed": "fast",
+        "layout": "split",
+        "collage": false
+      },
+      "text": "known-title",
+      "musicTag": "upbeat"
+    },
+    {
+      "id": "month-20",
+      "version": 2,
+      "name": {
+        "en": "Month in twenty",
+        "ru": "Месяц за двадцать секунд"
+      },
+      "why": "One concise dated month with native fixed timing.",
+      "source": "https://newsroom.tiktok.com/editing-tools/?lang=en",
+      "reviewedAt": "2026-11-21T00:00:00Z",
+      "expiresAt": "2027-02-19T00:00:00Z",
+      "evergreen": true,
+      "scope": "month",
+      "minSlots": 4,
+      "maxSlots": 8,
+      "timing": "native-20",
+      "config": {
+        "pace": "twentySeconds",
+        "flightSpeed": "normal",
+        "layout": "split",
+        "collage": false
+      },
+      "text": "month-year",
+      "musicTag": "calm"
+    },
+    {
+      "id": "year-chapters",
+      "version": 2,
+      "name": {
+        "en": "Year in trips",
+        "ru": "Год в поездках"
+      },
+      "why": "Preserve coverage of the selected real trips.",
+      "source": "https://newsroom.tiktok.com/editing-tools/?lang=en",
+      "reviewedAt": "2026-11-21T00:00:00Z",
+      "expiresAt": "2027-02-19T00:00:00Z",
+      "evergreen": true,
+      "scope": "year",
+      "minSlots": 6,
+      "maxSlots": 18,
+      "timing": "native-year",
+      "config": {
+        "pace": "balanced",
+        "flightSpeed": "normal",
+        "layout": "split",
+        "collage": false
+      },
+      "text": "year",
+      "musicTag": "cinematic"
+    },
+    {
+      "id": "warm-memory",
+      "version": 3,
+      "name": {
+        "en": "Warm memory",
+        "ru": "Тёплое воспоминание"
+      },
+      "why": "Hold a few real moments longer without colour effects.",
+      "source": "https://about.fb.com/news/2025/04/introducing-edits-streamlined-video-creation-app/",
+      "reviewedAt": "2026-11-21T00:00:00Z",
+      "expiresAt": "2027-02-19T00:00:00Z",
+      "evergreen": true,
+      "scope": "any-route",
+      "minSlots": 4,
+      "maxSlots": 8,
+      "timing": "native-adaptive",
+      "config": {
+        "pace": "relaxed",
+        "flightSpeed": "slow",
+        "layout": "cards",
+        "collage": false
+      },
+      "text": "known-title",
+      "musicTag": "calm",
+      "holdPattern": [
+        0.75,
+        0.75,
+        1.5
+      ]
+    },
+    {
+      "id": "clean-cinema",
+      "version": 3,
+      "name": {
+        "en": "Clean cinematic",
+        "ru": "Простые кадры"
+      },
+      "why": "Restrained composition with a real motion clip where available.",
+      "source": "https://about.fb.com/news/2025/04/introducing-edits-streamlined-video-creation-app/",
+      "reviewedAt": "2026-11-21T00:00:00Z",
+      "expiresAt": "2027-02-19T00:00:00Z",
+      "evergreen": true,
+      "scope": "any-route",
+      "minSlots": 6,
+      "maxSlots": 10,
+      "timing": "native-adaptive",
+      "config": {
+        "pace": "compact",
+        "flightSpeed": "normal",
+        "layout": "pip",
+        "collage": false
+      },
+      "text": "known-title",
+      "musicTag": "cinematic",
+      "holdPattern": [
+        1.5,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "id": "text-first",
+      "version": 2,
+      "name": {
+        "en": "Story start",
+        "ru": "Начало истории"
+      },
+      "why": "Use the persons own saved line, otherwise a factual title.",
+      "source": "https://about.fb.com/news/2025/04/introducing-edits-streamlined-video-creation-app/",
+      "reviewedAt": "2026-11-21T00:00:00Z",
+      "expiresAt": "2027-02-19T00:00:00Z",
+      "evergreen": true,
+      "scope": "any-route",
+      "minSlots": 4,
+      "maxSlots": 8,
+      "timing": "native-adaptive",
+      "config": {
+        "pace": "balanced",
+        "flightSpeed": "normal",
+        "layout": "split",
+        "collage": false
+      },
+      "text": "user-story-start",
+      "musicTag": "off"
+    },
+    {
+      "id": "life-moment",
+      "version": 1,
+      "name": {
+        "en": "Life moments",
+        "ru": "Моменты жизни"
+      },
+      "why": "Chronological everyday photos and clips without a map.",
+      "source": "https://about.fb.com/news/2025/04/introducing-edits-streamlined-video-creation-app/",
+      "reviewedAt": "2026-11-21T00:00:00Z",
+      "expiresAt": "2027-02-19T00:00:00Z",
+      "evergreen": true,
+      "scope": "moment",
+      "minSlots": 4,
+      "maxSlots": 10,
+      "timing": "native-adaptive",
+      "config": {
+        "pace": "balanced",
+        "flightSpeed": "normal",
+        "layout": "frames",
+        "collage": false
+      },
+      "text": "known-title",
+      "musicTag": "off",
+      "supportsNoMap": true
+    }
+  ]
+}
